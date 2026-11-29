@@ -1,8 +1,5 @@
 package com.hendisantika.springbootddd.creditagency.messaging;
 
-import org.springframework.cloud.stream.annotation.Input;
-import org.springframework.messaging.SubscribableChannel;
-
 /**
  * Created by IntelliJ IDEA.
  * Project : springboot-ddd
@@ -12,9 +9,13 @@ import org.springframework.messaging.SubscribableChannel;
  * Date: 2019-05-02
  * Time: 06:26
  */
-public interface CreditAgencyChannels {
-    String APPLICATION_SUBMITTED = "applicationSubmittedIn";
+public final class CreditAgencyChannels {
+    /**
+     * Name of the functional consumer bean. Spring Cloud Stream derives the binding
+     * name {@code applicationSubmittedIn-in-0} from it.
+     */
+    public static final String APPLICATION_SUBMITTED = "applicationSubmittedIn";
 
-    @Input
-    SubscribableChannel applicationSubmittedIn();
+    private CreditAgencyChannels() {
+    }
 }

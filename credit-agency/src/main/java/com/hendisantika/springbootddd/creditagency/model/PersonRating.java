@@ -1,6 +1,6 @@
 package com.hendisantika.springbootddd.creditagency.model;
 
-import javax.persistence.*;
+import jakarta.persistence.*;
 import java.io.Serializable;
 import java.util.Date;
 

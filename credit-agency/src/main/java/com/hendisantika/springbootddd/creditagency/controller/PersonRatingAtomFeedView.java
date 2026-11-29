@@ -1,6 +1,7 @@
 package com.hendisantika.springbootddd.creditagency.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import com.hendisantika.springbootddd.creditagency.model.PersonRating;
 import com.hendisantika.springbootddd.creditagency.repository.PersonRatingRepository;
 import com.rometools.rome.feed.atom.*;
@@ -8,8 +9,8 @@ import com.rometools.rome.feed.synd.SyndPerson;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.servlet.view.feed.AbstractAtomFeedView;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -61,9 +62,9 @@ public class PersonRatingAtomFeedView extends AbstractAtomFeedView {
                                            HttpServletResponse response) throws Exception {
 
         List<Entry> entries = new ArrayList<Entry>();
-        ObjectMapper mapper = new ObjectMapper();
+        ObjectMapper mapper = JsonMapper.builder().build();
 
-        for (PersonRating personRating : personRatingRepository.findAll(new Sort(Sort.Direction.DESC, "lastUpdated"))) {
+        for (PersonRating personRating : personRatingRepository.findAll(Sort.by(Sort.Direction.DESC, "lastUpdated"))) {
             Entry entry = new Entry();
             entry.setId("https://github.com/mploed/ddd-with-spring/person-rating/" + personRating.getId());
             entry.setUpdated(personRating.getLastUpdated());

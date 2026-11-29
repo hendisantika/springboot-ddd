@@ -1,9 +1,10 @@
 package com.hendisantika.springbootddd.creditagency.model;
 
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
 /**
  * Created by IntelliJ IDEA.
@@ -26,8 +27,10 @@ public class RatingModel {
 
     private String inputValue;
 
+    @Column(name = "range_start")
     private int start;
 
+    @Column(name = "range_end")
     private int end;
 
     public Long getId() {

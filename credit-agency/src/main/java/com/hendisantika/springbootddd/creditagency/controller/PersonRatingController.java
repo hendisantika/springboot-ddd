@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.ModelAndView;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.Date;
 
 /**
@@ -37,7 +37,7 @@ public class PersonRatingController {
             response.setDateHeader("Last-Modified", lastUpdate.getTime());
         }
 
-        Sort sort = new Sort(Sort.Direction.ASC, "lastUpdated");
+        Sort sort = Sort.by(Sort.Direction.ASC, "lastUpdated");
         return new ModelAndView(new PersonRatingAtomFeedView(personRatingRepository), "personRatings", personRatingRepository.findAll(sort));
     }
 }

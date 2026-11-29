@@ -1,24 +1,24 @@
 package com.hendisantika.springbootddd.sharedmodel;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 
-import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class MoneyTest {
+class MoneyTest {
 
     @Test
-    public void testIsGreaterThan() {
+    void testIsGreaterThan() {
         Money base = new Money(8000);
         assertTrue(base.isGreaterThan(new Money(7000)));
         assertFalse(base.isGreaterThan(new Money(8000)));
     }
 
     @Test
-    public void testAdd() {
+    void testAdd() {
         Money base = new Money();
         assertEquals(BigDecimal.ZERO, base.getAmount());
         Money moneyToAdd = new Money(100);

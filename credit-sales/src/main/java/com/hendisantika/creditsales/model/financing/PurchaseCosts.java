@@ -1,6 +1,6 @@
 package com.hendisantika.creditsales.model.financing;
 
-import javax.persistence.Embeddable;
+import jakarta.persistence.Embeddable;
 import java.io.Serializable;
 
 /**

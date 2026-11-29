@@ -2,8 +2,8 @@ package com.hendisantika.creditsales.model.household;
 
 import com.hendisantika.creditsales.model.validation.ApplicationSubmissionGroup;
 
-import javax.persistence.Embeddable;
-import javax.validation.constraints.Min;
+import jakarta.persistence.Embeddable;
+import jakarta.validation.constraints.Min;
 import java.io.Serializable;
 
 /**

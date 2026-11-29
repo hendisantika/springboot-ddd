@@ -2,10 +2,10 @@ package com.hendisantika.creditsales.model.realEstate;
 
 import com.hendisantika.creditsales.model.validation.ApplicationSubmissionGroup;
 
-import javax.persistence.Embeddable;
-import javax.validation.constraints.Min;
-import javax.validation.constraints.NotEmpty;
-import javax.validation.constraints.NotNull;
+import jakarta.persistence.Embeddable;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 
 /**

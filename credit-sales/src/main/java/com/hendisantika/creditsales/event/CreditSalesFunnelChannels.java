@@ -1,8 +1,5 @@
 package com.hendisantika.creditsales.event;
 
-import org.springframework.cloud.stream.annotation.Output;
-import org.springframework.messaging.MessageChannel;
-
 /**
  * Created by IntelliJ IDEA.
  * Project : springboot-ddd
@@ -12,9 +9,13 @@ import org.springframework.messaging.MessageChannel;
  * Date: 2019-05-01
  * Time: 18:26
  */
-public interface CreditSalesFunnelChannels {
+public final class CreditSalesFunnelChannels {
 
-    @Output
-    MessageChannel creditApplicationSubmittedOut();
+    /**
+     * Output binding name, used with {@code StreamBridge#send(String, Object)}.
+     */
+    public static final String CREDIT_APPLICATION_SUBMITTED_OUT = "creditApplicationSubmittedOut";
 
+    private CreditSalesFunnelChannels() {
+    }
 }
