@@ -102,6 +102,10 @@ public class Household implements Serializable {
         return applicationNumber;
     }
 
+    public void setApplicationNumber(String applicationNumber) {
+        this.applicationNumber = applicationNumber;
+    }
+
     public int getAdultsInHousehold() {
         return adultsInHousehold;
     }

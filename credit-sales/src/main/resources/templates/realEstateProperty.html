@@ -70,7 +70,7 @@
 
                         <select class="form-control" id="typeOfUse" th:field="*{typeOfUse}">
                             <option value=""></option>
-                            <option th:each="typeOfUse : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.TypeOfUse).values()}"
+                            <option th:each="typeOfUse : ${T(com.hendisantika.creditsales.model.realEstate.TypeOfUse).values()}"
                                     th:text="${typeOfUse.displayName}"
                                     th:value="${typeOfUse}">
                             </option>
@@ -83,7 +83,7 @@
 
                         <select class="form-control" id="objectType" th:field="*{objectType}">
                             <option value=""></option>
-                            <option th:each="objectType : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.ObjectType).values()}"
+                            <option th:each="objectType : ${T(com.hendisantika.creditsales.model.realEstate.ObjectType).values()}"
                                     th:text="${objectType.displayName}"
                                     th:value="${objectType}">
                             </option>
@@ -96,7 +96,7 @@
 
                         <select class="form-control" id="usageOfLoan" th:field="*{usageOfLoan}">
                             <option value=""></option>
-                            <option th:each="usageOfLoan : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.UsageOfLoan).values()}"
+                            <option th:each="usageOfLoan : ${T(com.hendisantika.creditsales.model.realEstate.UsageOfLoan).values()}"
                                     th:text="${usageOfLoan.displayName}"
                                     th:value="${usageOfLoan}">
                             </option>
@@ -112,7 +112,7 @@
 
                         <select class="form-control" id="interior" th:field="*{interior}">
                             <option value=""></option>
-                            <option th:each="interior : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.Interior).values()}"
+                            <option th:each="interior : ${T(com.hendisantika.creditsales.model.realEstate.Interior).values()}"
                                     th:text="${interior.displayName}"
                                     th:value="${interior}">
                             </option>
@@ -125,7 +125,7 @@
 
                         <select class="form-control" id="attic" th:field="*{attic}">
                             <option value=""></option>
-                            <option th:each="attic : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.Attic).values()}"
+                            <option th:each="attic : ${T(com.hendisantika.creditsales.model.realEstate.Attic).values()}"
                                     th:text="${attic.displayName}"
                                     th:value="${attic}">
                             </option>
@@ -138,7 +138,7 @@
 
                         <select class="form-control" id="basement" th:field="*{basement}">
                             <option value=""></option>
-                            <option th:each="basement : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.Basement).values()}"
+                            <option th:each="basement : ${T(com.hendisantika.creditsales.model.realEstate.Basement).values()}"
                                     th:text="${basement.displayName}"
                                     th:value="${basement}">
                             </option>
@@ -153,7 +153,7 @@
 
                         <select class="form-control" id="construction" th:field="*{construction}">
                             <option value=""></option>
-                            <option th:each="construction : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.Construction).values()}"
+                            <option th:each="construction : ${T(com.hendisantika.creditsales.model.realEstate.Construction).values()}"
                                     th:text="${construction.displayName}"
                                     th:value="${construction}">
                             </option>
@@ -180,7 +180,7 @@
                     <div class="form-group">
                         <label for="features">Features</label><br/>
                         <label class="checkbox-inline" id="features"
-                               th:each="feature : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.Feature).values()}">
+                               th:each="feature : ${T(com.hendisantika.creditsales.model.realEstate.Feature).values()}">
                             <input id="feature" th:field="*{features}" th:value="${feature}" type="checkbox"> <span
                                 th:text="${feature.displayName}"/>
                         </label>
@@ -214,7 +214,7 @@
                         <select class="form-control" id="apartmentLocation"
                                 th:field="*{apartmentInformation.apartmentLocation}">
                             <option value=""></option>
-                            <option th:each="apartmentLocation : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.realEstate.ApartmentLocation).values()}"
+                            <option th:each="apartmentLocation : ${T(com.hendisantika.creditsales.model.realEstate.ApartmentLocation).values()}"
                                     th:text="${apartmentLocation.displayName}"
                                     th:value="${apartmentLocation}">
                             </option>

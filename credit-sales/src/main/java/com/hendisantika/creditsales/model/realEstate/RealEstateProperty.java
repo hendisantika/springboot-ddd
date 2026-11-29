@@ -104,6 +104,10 @@ public class RealEstateProperty implements Serializable {
         return applicationNumber;
     }
 
+    public void setApplicationNumber(String applicationNumber) {
+        this.applicationNumber = applicationNumber;
+    }
+
 
     public String getStreet() {
         return street;

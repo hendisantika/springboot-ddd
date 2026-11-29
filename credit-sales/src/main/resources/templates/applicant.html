@@ -62,7 +62,7 @@
 
                         <select class="form-control" id="maritalStatus" th:field="*{maritalStatus}">
                             <option value=""></option>
-                            <option th:each="maritalStatus : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.applicant.MaritalStatus).values()}"
+                            <option th:each="maritalStatus : ${T(com.hendisantika.creditsales.model.applicant.MaritalStatus).values()}"
                                     th:text="${maritalStatus.displayName}"
                                     th:value="${maritalStatus}">
                             </option>
@@ -84,7 +84,7 @@
 
                         <select class="form-control" id="business" th:field="*{business}">
                             <option value=""></option>
-                            <option th:each="business : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.applicant.Business).values()}"
+                            <option th:each="business : ${T(com.hendisantika.creditsales.model.applicant.Business).values()}"
                                     th:text="${business.displayName}"
                                     th:value="${business}">
                             </option>
@@ -97,7 +97,7 @@
 
                         <select class="form-control" id="employment" th:field="*{employment}">
                             <option value=""></option>
-                            <option th:each="employment : ${T(com.mploed.dddwithspring.creditsalesfunnel.model.applicant.Employment).values()}"
+                            <option th:each="employment : ${T(com.hendisantika.creditsales.model.applicant.Employment).values()}"
                                     th:text="${employment.displayName}"
                                     th:value="${employment}">
                             </option>

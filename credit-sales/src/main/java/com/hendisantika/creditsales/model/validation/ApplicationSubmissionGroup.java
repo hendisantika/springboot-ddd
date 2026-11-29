@@ -9,5 +9,5 @@ package com.hendisantika.creditsales.model.validation;
  * Date: 2019-04-29
  * Time: 04:11
  */
-public class ApplicationSubmissionGroup {
+public interface ApplicationSubmissionGroup {
 }
