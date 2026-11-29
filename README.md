@@ -84,6 +84,26 @@ cd credit-agency && ./mvnw spring-boot:run
 | credit-agency | http://localhost:8081/rating/rest/{id}      | Detail rating (REST/HATEOAS)      |
 | keduanya      | http://localhost:{port}/actuator/health     | Health check                      |
 
+## Alur Pengajuan Kredit
+
+1. Buka `http://localhost:8080` lalu klik **Yes, I want to apply** → nomor aplikasi baru dibuat.
+2. Isi setiap section dari halaman overview: *First Applicant* (wajib), *Second Applicant* (opsional),
+   *Household*, *Real Estate Property*, dan *Financing*.
+3. Setelah semua section wajib valid (ikon ✔), tombol **Submit Application Form** muncul.
+4. Submit → `credit-sales` mem-publish `CreditApplicationSubmittedEvent` ke RabbitMQ.
+5. `credit-agency` mengonsumsi event tersebut, menghitung *person rating*, dan menampilkannya di Atom feed
+   serta `GET /rating/rest/{id}`.
+
+| Method   | Endpoint (credit-sales)                        | Keterangan                                |
+|----------|------------------------------------------------|-------------------------------------------|
+| GET      | `/`                                            | Halaman utama                             |
+| POST     | `/application`                                 | Buat aplikasi baru, redirect ke overview  |
+| GET/POST | `/application/{no}`                            | Overview / submit aplikasi                |
+| GET/POST | `/application/{no}/applicant/{1\|2}`           | Data pemohon pertama / kedua              |
+| GET/POST | `/application/{no}/household`                  | Data rumah tangga                         |
+| GET/POST | `/application/{no}/realEstateProperty`         | Data properti                             |
+| GET/POST | `/application/{no}/financing`                  | Data pembiayaan & pinjaman                |
+
 ## Screenshots
 
 Diambil dari aplikasi yang berjalan di JDK 25 + RabbitMQ 4.4.
@@ -94,7 +114,19 @@ Diambil dari aplikasi yang berjalan di JDK 25 + RabbitMQ 4.4.
 
 > Gambar banner `BigPugLoans.jpg` yang dirujuk `index.html` tidak ada di repo, jadi tampil sebagai gambar rusak.
 
-**credit-agency — Atom feed person rating** (`http://localhost:8081/person-rating/feed`)
+**credit-sales — form applicant** (`/application/{no}/applicant/1`)
+
+![credit-sales applicant form](img/credit-sales-applicant.png)
+
+**credit-sales — overview, semua section siap disubmit**
+
+![credit-sales overview](img/credit-sales-overview.png)
+
+**credit-sales — aplikasi berhasil disubmit**
+
+![credit-sales submitted](img/credit-sales-submitted.png)
+
+**credit-agency — Atom feed berisi rating hasil event** (`http://localhost:8081/person-rating/feed`)
 
 ![credit-agency atom feed](img/credit-agency-feed.png)
 
@@ -108,8 +140,9 @@ Diambil dari aplikasi yang berjalan di JDK 25 + RabbitMQ 4.4.
 
 ## Messaging (Spring Cloud Stream)
 
-- `credit-sales` menyediakan output binding `creditApplicationSubmittedOut`
-  (konstanta `CreditSalesFunnelChannels.CREDIT_APPLICATION_SUBMITTED_OUT`) untuk dipakai dengan `StreamBridge#send`.
+- `credit-sales` mem-publish `CreditApplicationSubmittedEvent` saat aplikasi disubmit via
+  `StreamBridge#send("creditApplicationSubmittedOut", event)`
+  (lihat `CreditApplicationService#submit`).
 - `credit-agency` menerima event lewat bean fungsional `Consumer<ApplicationSubmittedEvent> applicationSubmittedIn`
   (binding `applicationSubmittedIn-in-0`).
 - Keduanya terhubung ke destination `CreditApplicationSubmittedTopic`.
