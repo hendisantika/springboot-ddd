@@ -106,7 +106,7 @@ Diambil dari aplikasi yang berjalan di JDK 25 + RabbitMQ 4.4.
 
 ![rabbitmq exchanges](img/rabbitmq-exchanges.png)
 
-### Messaging (Spring Cloud Stream)
+## Messaging (Spring Cloud Stream)
 
 - `credit-sales` menyediakan output binding `creditApplicationSubmittedOut`
   (konstanta `CreditSalesFunnelChannels.CREDIT_APPLICATION_SUBMITTED_OUT`) untuk dipakai dengan `StreamBridge#send`.
