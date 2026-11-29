@@ -84,6 +84,28 @@ cd credit-agency && ./mvnw spring-boot:run
 | credit-agency | http://localhost:8081/rating/rest/{id}      | Detail rating (REST/HATEOAS)      |
 | keduanya      | http://localhost:{port}/actuator/health     | Health check                      |
 
+## Screenshots
+
+Diambil dari aplikasi yang berjalan di JDK 25 + RabbitMQ 4.4.
+
+**credit-sales — halaman utama** (`http://localhost:8080`)
+
+![credit-sales home](img/credit-sales-home.png)
+
+> Gambar banner `BigPugLoans.jpg` yang dirujuk `index.html` tidak ada di repo, jadi tampil sebagai gambar rusak.
+
+**credit-agency — Atom feed person rating** (`http://localhost:8081/person-rating/feed`)
+
+![credit-agency atom feed](img/credit-agency-feed.png)
+
+**credit-agency — health check** (`http://localhost:8081/actuator/health`)
+
+![credit-agency health](img/credit-agency-health.png)
+
+**RabbitMQ — exchange `CreditApplicationSubmittedTopic`** dibuat otomatis oleh Spring Cloud Stream
+
+![rabbitmq exchanges](img/rabbitmq-exchanges.png)
+
 ### Messaging (Spring Cloud Stream)
 
 - `credit-sales` menyediakan output binding `creditApplicationSubmittedOut`
